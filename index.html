@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EntertainX | Online Entertainment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">ENTERTAIN<span>X</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#music">Music</a>
+        <a href="#games">Games</a>
+        <a href="#series">Series</a>
+    </nav>
+
+    <div class="actions">
+        <button onclick="toggleSearch()">??</button>
+        <button onclick="showFavorites()">??</button>
+    </div>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="tag">WELCOME TO ENTERTAINX</p>
+        <h1>YOUR WORLD OF <span>ENTERTAINMENT</span></h1>
+        <p>
+            Discover movies, music, games and web series
+            in one modern entertainment platform.
+        </p>
+
+        <div class="buttons">
+            <button class="primary" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+                Explore Now ?
+            </button>
+            <button class="secondary" onclick="showAbout()">
+                Learn More
+            </button>
+        </div>
+    </div>
+</section>
+
+<div id="searchBox" class="search">
+    <input id="searchInput" type="text" placeholder="Search entertainment..." onkeyup="searchContent()">
+</div>
+
+<section id="trending">
+    <div class="heading">
+        <small>WHAT'S HOT</small>
+        <h2>?? Trending Now</h2>
+    </div>
+    <div id="trendingCards" class="cards"></div>
+</section>
+
+<section id="movies">
+    <div class="heading">
+        <small>CINEMA</small>
+        <h2>?? Movies</h2>
+    </div>
+    <div id="movieCards" class="cards"></div>
+</section>
+
+<section id="music">
+    <div class="heading">
+        <small>SOUNDTRACK</small>
+        <h2>?? Music</h2>
+    </div>
+    <div id="musicCards" class="cards"></div>
+</section>
+
+<section id="games">
+    <div class="heading">
+        <small>PLAY</small>
+        <h2>?? Games</h2>
+    </div>
+    <div id="gameCards" class="cards"></div>
+</section>
+
+<section id="series">
+    <div class="heading">
+        <small>STREAMING</small>
+        <h2>?? Web Series</h2>
+    </div>
+    <div id="seriesCards" class="cards"></div>
+</section>
+
+<section class="about">
+    <small>ABOUT ENTERTAINX</small>
+    <h2>Entertainment.<br>All in one place.</h2>
+    <p>
+        EntertainX is an online entertainment discovery platform
+        that brings movies, music, games and web series together
+        through one simple and attractive interface.
+    </p>
+</section>
+
+<footer>
+    <div>
+        <strong>ENTERTAIN<span>X</span></strong>
+        <p>© 2026 EntertainX | Online Entertainment</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#music">Music</a>
+        <a href="#games">Games</a>
+    </div>
+</footer>
+
+<div id="modal" class="modal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">×</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
