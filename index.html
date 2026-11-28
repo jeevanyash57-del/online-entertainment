@@ -1,125 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EntertainX | Online Entertainment</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVEXA X | Entertainment Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
 </head>
+
 <body>
 
-<header>
-    <div class="logo">ENTERTAIN<span>X</span></div>
+<!-- ================= NAVBAR ================= -->
 
-    <nav>
+<header class="navbar">
+
+    <div class="logo">
+        NOVEXA<span>X</span>
+    </div>
+
+    <nav class="nav-links">
         <a href="#home">Home</a>
         <a href="#movies">Movies</a>
         <a href="#music">Music</a>
         <a href="#games">Games</a>
-        <a href="#series">Series</a>
+        <a href="#series">Web Series</a>
     </nav>
 
-    <div class="actions">
-        <button onclick="toggleSearch()">??</button>
-        <button onclick="showFavorites()">??</button>
+    <div class="nav-actions">
+
+        <button class="search-btn" id="searchBtn" aria-label="Search">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+
     </div>
+
 </header>
 
+
+<!-- ================= SEARCH OVERLAY ================= -->
+
+<div class="search-overlay" id="searchOverlay">
+
+    <div class="search-box">
+
+        <button class="close-search" id="closeSearch">
+            Ã—
+        </button>
+
+        <div class="search-input-wrapper">
+
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search movies, music, games or series..."
+                autocomplete="off"
+            >
+
+        </div>
+
+        <div id="searchResults" class="search-results"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HERO ================= -->
+
+<main>
+
 <section id="home" class="hero">
+
     <div class="hero-content">
-        <p class="tag">WELCOME TO ENTERTAINX</p>
-        <h1>YOUR WORLD OF <span>ENTERTAINMENT</span></h1>
+
+        <div class="eyebrow">
+            WELCOME TO NOVEXA X
+        </div>
+
+        <h1>
+            YOUR WORLD<br>
+            OF <span>ENTERTAINMENT</span>
+        </h1>
+
         <p>
             Discover movies, music, games and web series
             in one modern entertainment platform.
         </p>
 
-        <div class="buttons">
-            <button class="primary" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
-                Explore Now ?
-            </button>
-            <button class="secondary" onclick="showAbout()">
+        <div class="hero-buttons">
+
+            <a href="#trending" class="primary-btn">
+                Explore Now
+            </a>
+
+            <a href="#about" class="secondary-btn">
                 Learn More
-            </button>
+            </a>
+
         </div>
+
     </div>
+
+    <div class="hero-glow"></div>
+
 </section>
 
-<div id="searchBox" class="search">
-    <input id="searchInput" type="text" placeholder="Search entertainment..." onkeyup="searchContent()">
-</div>
 
-<section id="trending">
-    <div class="heading">
-        <small>WHAT'S HOT</small>
-        <h2>?? Trending Now</h2>
+<!-- ================= TRENDING ================= -->
+
+<section id="trending" class="content-section">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="section-label">WHAT'S</div>
+            <h2>Trending Now</h2>
+        </div>
+
+        <span class="section-count">01</span>
+
     </div>
-    <div id="trendingCards" class="cards"></div>
+
+    <div class="card-grid" id="trendingGrid"></div>
+
 </section>
 
-<section id="movies">
-    <div class="heading">
-        <small>CINEMA</small>
-        <h2>?? Movies</h2>
+
+<!-- ================= MOVIES ================= -->
+
+<section id="movies" class="content-section alternate">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="section-label">CINEMA</div>
+            <h2>Movies</h2>
+        </div>
+
+        <span class="section-count">02</span>
+
     </div>
-    <div id="movieCards" class="cards"></div>
+
+    <div class="card-grid" id="moviesGrid"></div>
+
 </section>
 
-<section id="music">
-    <div class="heading">
-        <small>SOUNDTRACK</small>
-        <h2>?? Music</h2>
+
+<!-- ================= MUSIC ================= -->
+
+<section id="music" class="content-section">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="section-label">SOUND</div>
+            <h2>Music</h2>
+        </div>
+
+        <span class="section-count">03</span>
+
     </div>
-    <div id="musicCards" class="cards"></div>
+
+    <div class="card-grid" id="musicGrid"></div>
+
 </section>
 
-<section id="games">
-    <div class="heading">
-        <small>PLAY</small>
-        <h2>?? Games</h2>
+
+<!-- ================= GAMES ================= -->
+
+<section id="games" class="content-section alternate">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="section-label">PLAY</div>
+            <h2>Games</h2>
+        </div>
+
+        <span class="section-count">04</span>
+
     </div>
-    <div id="gameCards" class="cards"></div>
+
+    <div class="card-grid" id="gamesGrid"></div>
+
 </section>
 
-<section id="series">
-    <div class="heading">
-        <small>STREAMING</small>
-        <h2>?? Web Series</h2>
+
+<!-- ================= WEB SERIES ================= -->
+
+<section id="series" class="content-section">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="section-label">STREAM</div>
+            <h2>Web Series</h2>
+        </div>
+
+        <span class="section-count">05</span>
+
     </div>
-    <div id="seriesCards" class="cards"></div>
+
+    <div class="card-grid" id="seriesGrid"></div>
+
 </section>
 
-<section class="about">
-    <small>ABOUT ENTERTAINX</small>
-    <h2>Entertainment.<br>All in one place.</h2>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="about-section">
+
+    <div class="about-left">
+
+        <div class="section-label">
+            ABOUT NOVEXA
+        </div>
+
+        <h2>
+            ONE PLATFORM.<br>
+            ENDLESS ENTERTAINMENT.
+        </h2>
+
+    </div>
+
+    <div class="about-right">
+
+        <p>
+            NOVEXA X is an academic prototype of a modern online
+            entertainment platform. It brings movies, music, games
+            and web series together through a simple and responsive
+            interface.
+        </p>
+
+        <p>
+            The project demonstrates web design, JavaScript-based
+            content rendering, category navigation and interactive
+            search functionality.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        NOVEXA<span>X</span>
+    </div>
+
     <p>
-        EntertainX is an online entertainment discovery platform
-        that brings movies, music, games and web series together
-        through one simple and attractive interface.
+        Â© 2026 NOVEXA X. Academic Mini Project.
     </p>
-</section>
 
-<footer>
-    <div>
-        <strong>ENTERTAIN<span>X</span></strong>
-        <p>© 2026 EntertainX | Online Entertainment</p>
-    </div>
+    <p>
+        OFFICE AUTOMATION TOOLS Â· 25ISAE11
+    </p>
 
-    <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#movies">Movies</a>
-        <a href="#music">Music</a>
-        <a href="#games">Games</a>
-    </div>
 </footer>
 
-<div id="modal" class="modal">
-    <div class="modal-box">
-        <button class="close" onclick="closeModal()">×</button>
-        <div id="modalContent"></div>
-    </div>
-</div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
